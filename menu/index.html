@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>現包小籠湯包</title>
+<meta name="claude:search" content="現包小籠湯包的手機菜單網站，可切換中文、英文、日文、韓文、越南文、泰文、印尼文，品項同時顯示中文與所選語言。列出湯包、蒸餃、燒賣、油飯、湯品、包子與飲品的份量和價格，可選內用或外帶、加減數量、勾選外帶配料與豆漿甜度，底部即時顯示總計，點照片可看剖面。白底配蒸籠竹色與紅色重點，像一張可以點的多語點餐單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16110c);--ink:light-dark(#1d1610,#f6ede2);--mute:light-dark(#6b5b4b,#bfae9b);
+--bam:light-dark(#e9c98f,#3a2a17);--bam2:light-dark(#f7ead2,#241a10);--red:light-dark(#c8102e,#ff5a6e);--line:light-dark(#ecdfcb,#3a2c1e);--card:light-dark(#fff,#1f1812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+h1,h2{font-family:"LXGW WenKai TC","Noto Serif TC",serif;line-height:1.05;margin:0}
+header{background:var(--bam)}
+.lang{display:flex;gap:6px;overflow-x:auto;padding-block:12px 0;scrollbar-width:none}
+.lang button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--bam2);font-size:15px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;padding-block:22px 0}
+.hero h1{font-size:clamp(40px,9vw,64px);letter-spacing:.06em}
+.hero .sub{margin:6px 0 0;font-size:20px;font-weight:700}
+.hero p{margin:10px 0 0;color:var(--mute)}
+.hero img{width:100%;max-width:440px;margin-inline:auto;filter:drop-shadow(0 18px 22px rgba(60,30,0,.28));transform:translateY(22px);position:relative;z-index:1}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--mute)}
+.info b{font-weight:500;color:var(--ink)}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.hero img{max-width:300px}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.mode{display:flex;gap:8px;padding-block:10px 6px}
+.mode button{flex:1;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;font-weight:700}
+.mode button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-block:4px 10px;scrollbar-width:none}
+.cats a{flex:none;padding:8px 14px;border-radius:999px;background:var(--bam2);color:var(--ink);text-decoration:none;font-size:15px}
+section{padding-block:30px 6px}
+section h2{font-size:30px}
+section .h2t{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.note{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.it{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.it.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.ph{position:relative;border:0;padding:0;background:var(--bam2);border-radius:14px;aspect-ratio:1;display:grid;place-items:center}
+.ph img{width:88%;height:88%;object-fit:contain}
+.ph i{position:absolute;bottom:4px;left:4px;right:4px;font-style:normal;font-size:13px;background:rgba(0,0,0,.62);color:#fff;border-radius:8px;padding:1px 2px;text-align:center;line-height:1.3}
+.it h3{margin:0;font-size:18px;line-height:1.25}
+.tr{display:block;font-size:14px;line-height:1.3;color:var(--ink);opacity:.8;margin-top:2px}
+.u{color:var(--mute);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.pr{font-size:22px;font-weight:700}.pr small{font-size:14px;font-weight:400;margin-right:1px}
+.q{display:flex;align-items:center;gap:2px}
+.q button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.q button.p{background:var(--red);border-color:var(--red);color:#fff}
+.q output{width:30px;text-align:center;font-weight:700;font-size:18px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.opt label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border-radius:12px;background:var(--bam2);font-size:16px;line-height:1.25;cursor:pointer}
+.opt label small{display:block;font-size:13px;color:var(--mute)}
+.opt input{width:20px;height:20px;accent-color:var(--red);margin:0;flex:none}
+.opt .t{font-size:14px;color:var(--mute);flex-basis:100%;margin-bottom:-2px}
+.opt.off{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.info a,footer dd a{color:inherit}
+footer dd small{color:var(--mute);font-size:14px}
+.en{display:block;color:var(--mute);font-size:14px}
+.warn{background:var(--red);color:#fff;padding-block:30px 18px}
+.warn strong{display:block;font-size:clamp(24px,6vw,34px);line-height:1.15}
+.warn p{margin:6px 0 0;font-size:18px;font-weight:500}
+footer{background:var(--bam);margin-top:40px;padding-block:28px 40px}
+footer h2{font-size:30px}
+footer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 0}
+footer dt{color:var(--mute)}footer dd{margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,4vw) max(10px,env(safe-area-inset-bottom))}
+.bar .w{display:flex;align-items:center;gap:12px;padding:0}
+.bar .s{flex:1;font-size:14px;line-height:1.3}.bar .s b{display:block;font-size:24px}
+.bar button{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.bar button:disabled{opacity:.45;cursor:default}
+dialog{border:0;border-radius:22px;padding:0;width:min(92vw,460px);max-height:88vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,10,0,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--bam2);font-size:22px}
+.cut{display:grid;gap:8px;padding:16px}
+.cut img{width:100%;background:var(--bam2);border-radius:14px;padding:8px}
+.cut p{margin:0;color:var(--mute);font-size:14px}
+.tk{padding:6px 18px 18px}
+.tk table{width:100%;border-collapse:collapse;font-size:16px}
+.tk td{padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.tk td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.tk .tot td{border:0;font-size:22px;font-weight:700;padding-top:12px}
+.tk .m{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;margin:12px 0 4px}
+.tk .ex{font-size:15px;margin:6px 0}
+.tk .pay{margin:14px 0 0;padding:12px;border-radius:12px;background:var(--bam2);text-align:center;font-weight:700}
+.tk .clr{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);background:none}
+@media(prefers-reduced-motion:no-preference){.it{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <div class="lang" id="lang" role="group" aria-label="語言 Language"></div>
+ </div>
+ <div class="w hero">
+  <div>
+   <h1>現包小籠湯包</h1>
+   <div class="sub" id="sub"></div>
+   <p data-t="tag">每一籠都是現包現蒸。在這裡點好，到櫃檯出示給店員看就好。</p>
+   <div class="info"><span><span data-t="addr">地址</span> <b>新北市土城區水源街5號</b></span><span><span data-t="tel">電話</span> <b><a href="tel:0916331783">0916-331-783</a></b></span><span><span data-t="hours">營業時間</span> <b data-t="hshort">17:00 開始營業</b></span></div>
+   <div class="acts"><a class="btn" href="https://maps.app.goo.gl/i3SvLyA79f3D5pft6" target="_blank" rel="noopener" data-t="rev">給我們五星好評</a></div>
+  </div>
+  <img src="img/w01.webp" alt="鮮肉湯包">
+ </div>
+</header>
+<div class="warn"><div class="w"><strong data-t="warnh">注意！這裡點餐不會自動送出</strong><p data-t="warn">點完後請把手機畫面拿給老闆看，或照著勾在紙本菜單上交給老闆，不然老闆不知道你有點餐。</p></div></div>
+<nav>
+ <div class="w">
+  <div class="mode" role="group">
+   <button id="m-in" aria-pressed="false" data-t="in">內用</button>
+   <button id="m-out" aria-pressed="false" data-t="out">外帶</button>
+  </div>
+  <div class="cats" id="cats"></div>
+ </div>
+</nav>
+<main class="w" id="menu"></main>
+<footer>
+ <div class="w">
+  <h2 data-t="info">來店資訊</h2>
+  <dl>
+   <dt data-t="addr">地址</dt><dd>新北市土城區水源街5號<span class="en" id="addr-en"></span></dd>
+   <dt data-t="hours">營業時間</dt><dd><span data-t="h1">週二至週六 17:00–23:30</span><br><span data-t="h2">週一、週日 17:00–23:00</span><br><small data-t="h3">週日不定時休息，會公告在 Google 地圖</small></dd>
+   <dt data-t="tel">電話</dt><dd><a href="tel:0916331783">0916-331-783</a></dd>
+   <dt data-t="payl">付款</dt><dd data-t="payv">請先付款</dd>
+  </dl>
+  <div class="acts"><a class="btn" href="https://maps.app.goo.gl/i3SvLyA79f3D5pft6" target="_blank" rel="noopener" data-t="rev">給我們五星好評</a></div>
+ </div>
+</footer>
+<div class="bar"><div class="w">
+ <div class="s"><span id="b-n">尚未點餐</span><b id="b-t">$0</b></div>
+ <button id="go" disabled data-t="view">看點餐單</button>
+</div></div>
+
+<dialog id="d-cut"><div class="dh"><h2 id="c-h"></h2><button class="x" data-close aria-label="close">×</button></div>
+ <div class="cut"><img id="c-w" alt=""><img id="c-s" alt=""><p id="c-p"></p></div></dialog>
+<dialog id="d-tk"><div class="dh"><h2 data-t="ticket">點餐單</h2><button class="x" data-close aria-label="close">×</button></div>
+ <div class="tk" id="tk"></div></dialog>
+
+<script>
+{
+const LANGS=[['zh','中文','zh-Hant'],['en','English','en'],['ja','日本語','ja'],['ko','한국어','ko'],['vi','Tiếng Việt','vi'],['th','ไทย','th'],['id','Bahasa Indonesia','id']];
+const L=['en','ja','ko','vi','th'];
+// [zh, en, ja, ko, vi, th]
+const N={
+ '01':['鮮肉湯包','Pork Soup Dumplings (Xiaolongbao)','豚肉小籠包','돼지고기 샤오롱바오','Tiểu long bao nhân thịt heo','เสี่ยวหลงเปาไส้หมู','Pangsit kuah babi (Xiaolongbao)'],
+ '02':['鮮蝦蒸餃','Steamed Shrimp Dumplings','海老蒸し餃子','새우 찐만두','Sủi cảo tôm hấp','เกี๊ยวกุ้งนึ่ง','Pangsit udang kukus'],
+ '03':['絲瓜鮮肉湯包','Luffa & Pork Soup Dumplings','ヘチマと豚肉の小籠包','수세미 돼지고기 샤오롱바오','Tiểu long bao thịt heo và mướp','เสี่ยวหลงเปาหมูใส่บวบ','Pangsit kuah babi & oyong'],
+ '04':['燒賣','Shumai','シュウマイ','샤오마이','Xíu mại','ขนมจีบ','Siomai'],
+ '05':['古早味油飯','Traditional Taiwanese Sticky Rice','台湾風おこわ（油飯）','대만식 찹쌀밥','Xôi mặn kiểu Đài Loan truyền thống','ข้าวเหนียวผัดแบบไต้หวันโบราณ','Nasi ketan khas Taiwan'],
+ '06':['酸辣湯','Hot & Sour Soup','酸辣湯（サンラータン）','산라탕 (새콤매콤한 수프)','Súp chua cay','ซุปเปรี้ยวเผ็ด','Sup asam pedas'],
+ '07':['青菜蛋花湯','Vegetable Egg Drop Soup','青菜のかき玉スープ','채소 달걀국','Canh rau trứng','ซุปผักใส่ไข่','Sup sayur telur'],
+ '08':['紫菜蛋花湯','Seaweed Egg Drop Soup','海苔のかき玉スープ','김 달걀국','Canh rong biển trứng','ซุปสาหร่ายใส่ไข่','Sup rumput laut telur'],
+ '09':['貢丸湯','Pork Meatball Soup','豚肉団子スープ','돼지고기 완자탕','Canh bò viên heo','ซุปลูกชิ้นหมู','Sup bakso babi'],
+ '10':['叉燒包','BBQ Pork Bun','チャーシューまん','차슈 찐빵','Bánh bao xá xíu','ซาลาเปาหมูแดง','Bakpao babi panggang (char siu)'],
+ '11':['奶黃包','Custard Bun','カスタードまん','커스터드 찐빵','Bánh bao nhân kem trứng','ซาลาเปาไส้ครีม','Bakpao custard'],
+ '12':['鹹蛋黃流沙包','Salted Egg Yolk Lava Bun','塩卵黄のとろけるまん','솔티드 에그 커스터드 찐빵','Bánh bao kim sa trứng muối','ซาลาเปาลาวาไข่เค็ม','Bakpao lava kuning telur asin'],
+ '13':['芝麻流沙包','Black Sesame Lava Bun','黒ごまのとろけるまん','흑임자 찐빵','Bánh bao nhân mè đen chảy','ซาลาเปาลาวางาดำ','Bakpao lava wijen hitam'],
+ '14':['芋頭流沙包','Taro Lava Bun','タロイモのとろけるまん','토란 찐빵','Bánh bao nhân khoai môn chảy','ซาลาเปาลาวาเผือก','Bakpao lava talas'],
+ '15':['豆漿','Soy Milk','豆乳','두유','Sữa đậu nành','น้ำเต้าหู้','Susu kedelai'],
+ '16':['紅茶','Black Tea','紅茶','홍차','Hồng trà','ชาดำ','Teh hitam'],
+ '17':['烏梅汁','Smoked Plum Drink','烏梅ジュース','오매차','Nước ô mai','น้ำบ๊วย','Minuman plum asap']
+};
+const U={
+ '8 粒':['8 pcs','8個','8개','8 cái','8 ชิ้น','8 buah'],'7 粒':['7 pcs','7個','7개','7 cái','7 ชิ้น','7 buah'],
+ '一份':['1 serving','1人前','1인분','1 phần','1 ที่','1 porsi'],'一碗':['1 bowl','1杯','1그릇','1 bát','1 ถ้วย','1 mangkuk'],
+ '一顆':['1 bun','1個','1개','1 cái','1 ลูก','1 buah'],'一杯':['1 cup','1杯','1잔','1 ly','1 แก้ว','1 gelas']
+};
+const CN={
+ tang:['湯包・蒸餃・燒賣','Soup dumplings, dumplings & shumai','小籠包・蒸し餃子・シュウマイ','샤오롱바오・찐만두・샤오마이','Tiểu long bao, sủi cảo & xíu mại','เสี่ยวหลงเปา เกี๊ยวนึ่ง ขนมจีบ','Pangsit kuah, pangsit & siomai'],
+ rice:['油飯','Sticky rice','おこわ','찹쌀밥','Xôi','ข้าวเหนียว','Nasi ketan'],
+ soup:['湯品','Soups','スープ','국・수프','Canh & súp','ซุป','Sup'],
+ bao:['包子','Buns','中華まん','찐빵','Bánh bao','ซาลาเปา','Bakpao'],
+ drink:['飲品','Drinks','ドリンク','음료','Đồ uống','เครื่องดื่ม','Minuman']
+};
+const O={
+ '薑絲':['Ginger strips','針生姜','생강채','Gừng thái sợi','ขิงซอย','Irisan jahe'],
+ '醬油':['Soy sauce','醤油','간장','Nước tương','ซีอิ๊ว','Kecap asin'],
+ '辣椒':['Chili','唐辛子','고추','Ớt','พริก','Cabai'],
+ '甜辣醬':['Sweet chili sauce','スイートチリソース','스위트 칠리 소스','Tương ớt ngọt','ซอสพริกหวาน','Saus sambal manis'],
+ '有糖':['Sweetened','加糖','가당','Có đường','หวาน','Manis'],
+ '無糖':['Unsweetened','無糖','무가당','Không đường','ไม่หวาน','Tanpa gula']
+};
+const T={
+ sub:['','Freshly Made Xiaolongbao','作りたて小籠包','갓 빚은 샤오롱바오','Tiểu long bao gói tại chỗ','เสี่ยวหลงเปาห่อสดใหม่','Xiaolongbao segar buatan tangan'],
+ tag:['每一籠都是現包現蒸。在這裡點好，到櫃檯出示給店員看就好。','Every basket is wrapped and steamed to order. Choose here, then show this screen at the counter.','一籠ずつ包みたて・蒸したて。ここで選んで、カウンターでこの画面を見せてください。','모든 찜기는 바로 빚어 바로 쪄 드립니다. 여기서 고른 뒤 카운터에서 이 화면을 보여 주세요.','Mỗi xửng đều gói và hấp tại chỗ. Chọn món ở đây rồi đưa màn hình này cho nhân viên tại quầy.','ทุกเข่งห่อและนึ่งสดใหม่ เลือกเมนูที่นี่ แล้วแสดงหน้าจอนี้ที่เคาน์เตอร์','Setiap kukusan dibungkus dan dikukus saat dipesan. Pilih di sini, lalu tunjukkan layar ini di kasir.'],
+ addr:['地址','Address','住所','주소','Địa chỉ','ที่อยู่','Alamat'],
+ hours:['營業時間','Hours','営業時間','영업시간','Giờ mở cửa','เวลาทำการ','Jam buka'],
+ tel:['電話','Phone','電話','전화','Điện thoại','โทรศัพท์','Telepon'],
+ hshort:['17:00 開始營業','Opens 17:00','17:00開店','17:00 오픈','Mở cửa từ 17:00','เปิด 17:00 น.','Buka mulai 17.00'],
+ h1:['週二至週六 17:00–23:30','Tue–Sat 17:00–23:30','火〜土 17:00–23:30','화–토 17:00–23:30','Thứ Ba – Thứ Bảy 17:00–23:30','อังคาร–เสาร์ 17:00–23:30 น.','Selasa–Sabtu 17.00–23.30'],
+ h2:['週一、週日 17:00–23:00','Mon & Sun 17:00–23:00','月・日 17:00–23:00','월・일 17:00–23:00','Thứ Hai & Chủ Nhật 17:00–23:00','จันทร์ และ อาทิตย์ 17:00–23:00 น.','Senin & Minggu 17.00–23.00'],
+ h3:['週日不定時休息，會公告在 Google 地圖','Sundays may close occasionally — check Google Maps.','日曜日は不定休です。Google マップでお知らせします。','일요일은 비정기 휴무가 있으며 Google 지도에 공지합니다.','Chủ Nhật có thể nghỉ đột xuất, xem thông báo trên Google Maps.','วันอาทิตย์อาจหยุดบางวัน ดูประกาศใน Google Maps','Hari Minggu kadang tutup, info di Google Maps.'],
+ rev:['給我們五星好評','Leave us a 5-star review','★5のレビューをお願いします','별 5개 리뷰 부탁드려요','Đánh giá 5 sao cho chúng tôi','ให้รีวิว 5 ดาวกับเรา','Beri kami ulasan bintang 5'],
+ warnh:['注意！這裡點餐不會自動送出','Note: this page does NOT send your order','ご注意：このページでは注文は送信されません','주의! 여기서 주문해도 자동으로 전송되지 않아요','Lưu ý: chọn món ở đây KHÔNG tự gửi đơn','โปรดทราบ: หน้านี้ไม่ได้ส่งออเดอร์อัตโนมัติ','Perhatian: pesanan di sini TIDAK terkirim otomatis'],
+ warn:['點完後請把手機畫面拿給老闆看，或照著勾在紙本菜單上交給老闆，不然老闆不知道你有點餐。','After choosing, show your phone screen to the owner, or mark the paper menu and hand it over. Otherwise the owner won\'t know you ordered.','選んだら、スマホの画面を店主に見せるか、紙のメニューに記入して渡してください。そうしないと注文が伝わりません。','다 고르면 휴대폰 화면을 사장님께 보여 주시거나 종이 메뉴에 표시해서 드려 주세요. 그렇지 않으면 주문이 전달되지 않아요.','Chọn xong, hãy đưa màn hình điện thoại cho chủ quán xem, hoặc đánh dấu vào thực đơn giấy rồi đưa chủ quán. Nếu không, chủ quán sẽ không biết bạn đã gọi món.','เลือกเสร็จแล้ว กรุณาแสดงหน้าจอให้เจ้าของร้านดู หรือติ๊กในเมนูกระดาษแล้วยื่นให้เจ้าของร้าน ไม่เช่นนั้นร้านจะไม่ทราบว่าคุณสั่งอาหาร','Setelah memilih, tunjukkan layar ponsel ke pemilik, atau tandai di menu kertas lalu serahkan. Kalau tidak, pemilik tidak tahu Anda sudah memesan.'],
+ tbd:['待補','Coming soon','準備中','준비 중','Đang cập nhật','เร็วๆ นี้','Segera hadir'],
+ payl:['付款','Payment','お支払い','결제','Thanh toán','การชำระเงิน','Pembayaran'],
+ payv:['請先付款','Please pay first','先にお支払いください','먼저 결제해 주세요','Vui lòng thanh toán trước','กรุณาชำระเงินก่อน','Mohon bayar terlebih dahulu'],
+ in:['內用','Dine in','店内','매장 식사','Ăn tại chỗ','ทานที่ร้าน','Makan di sini'],
+ out:['外帶','Takeaway','持ち帰り','포장','Mang về','กลับบ้าน','Bawa pulang'],
+ info:['來店資訊','Visit us','店舗情報','매장 안내','Thông tin cửa hàng','ข้อมูลร้าน','Info toko'],
+ none:['尚未點餐','Nothing ordered yet','まだ注文がありません','아직 주문이 없습니다','Chưa chọn món','ยังไม่ได้สั่ง','Belum ada pesanan'],
+ cnt:['共 {n} 份','{n} items','計 {n} 点','총 {n}개','{n} món','{n} รายการ','{n} item'],
+ view:['看點餐單','View order','注文を見る','주문서 보기','Xem đơn','ดูรายการสั่ง','Lihat pesanan'],
+ ticket:['點餐單','Order','注文票','주문서','Phiếu gọi món','ใบสั่งอาหาร','Pesanan'],
+ cut:['看剖面','Inside','断面を見る','단면 보기','Xem nhân','ดูไส้','Lihat isi'],
+ cutnote:['點照片可以看內餡剖面。','Tap a photo to see the filling inside.','写真をタップすると中の断面が見られます。','사진을 누르면 속 단면을 볼 수 있어요.','Chạm vào ảnh để xem nhân bên trong.','แตะรูปเพื่อดูไส้ด้านใน','Ketuk foto untuk melihat isinya.'],
+ cutcap:['上圖為整體，下圖為剖面。','Top: whole. Bottom: cut open.','上：全体　下：断面','위: 전체, 아래: 단면','Trên: nguyên chiếc. Dưới: mặt cắt.','บน: ทั้งลูก ล่าง: ผ่าครึ่ง','Atas: utuh. Bawah: dibelah.'],
+ nocut:['這道沒有剖面照。','No inside photo for this item.','この品は断面写真がありません。','이 메뉴는 단면 사진이 없어요.','Món này không có ảnh mặt cắt.','รายการนี้ไม่มีรูปไส้','Tidak ada foto isi untuk menu ini.'],
+ total:['總計','Total','合計','합계','Tổng cộng','รวม','Total'],
+ pick:['請選內用或外帶','Choose dine in or takeaway','店内か持ち帰りを選んでください','매장 식사 또는 포장을 선택하세요','Chọn ăn tại chỗ hoặc mang về','เลือกทานที่ร้านหรือกลับบ้าน','Pilih makan di sini atau bawa pulang'],
+ show:['請把這個畫面拿給老闆看，並請先付款','Please show this screen to staff and pay first','この画面を店員に見せて、先にお支払いください','이 화면을 직원에게 보여 주시고 먼저 결제해 주세요','Vui lòng đưa màn hình này cho nhân viên và thanh toán trước','กรุณาแสดงหน้าจอนี้ให้พนักงานและชำระเงินก่อน','Tunjukkan layar ini ke staf dan bayar terlebih dahulu'],
+ clear:['清空，重新點餐','Clear and start over','クリアしてやり直す','비우고 다시 주문','Xoá và chọn lại','ล้างและสั่งใหม่','Hapus dan pesan ulang'],
+ optout:['外帶備註（外帶勾選）','Takeaway extras','持ち帰りの添え物','포장 시 추가','Kèm theo khi mang về','เครื่องเคียงสำหรับกลับบ้าน','Tambahan untuk bawa pulang'],
+ optrice:['油飯勾選','For the sticky rice','おこわに','찹쌀밥 추가','Cho món xôi','สำหรับข้าวเหนียว','Untuk nasi ketan'],
+ optsoy:['豆漿勾選','Soy milk sweetness','豆乳の甘さ','두유 당도','Độ ngọt sữa đậu nành','ความหวานน้ำเต้าหู้','Tingkat manis susu kedelai'],
+ nosoy:['未選甜度','sweetness not chosen','甘さ未選択','당도 미선택','chưa chọn độ ngọt','ยังไม่เลือกความหวาน','tingkat manis belum dipilih']
+};
+const C=[
+ {id:'tang',opt:'out',items:[['01','8 粒',85],['02','8 粒',85],['03','8 粒',95],['04','7 粒',60]]},
+ {id:'rice',opt:'rice',items:[['05','一份',50]]},
+ {id:'soup',items:[['06','一碗',35],['07','一碗',35],['08','一碗',35],['09','一碗',35]]},
+ {id:'bao',items:[['10','一顆',30],['11','一顆',30],['12','一顆',30],['13','一顆',30],['14','一顆',30]]},
+ {id:'drink',opt:'soy',items:[['15','一杯',20],['16','一杯',20],['17','一杯',35]]}
+];
+const CUT=new Set(['01','02','03','04','10','11','12','13','14']);
+const OPT={out:{t:'optout',k:['薑絲','醬油','辣椒']},rice:{t:'optrice',k:['甜辣醬']},soy:{t:'optsoy',k:['有糖','無糖'],one:true}};
+const all={};C.forEach(c=>c.items.forEach(([id,u,p])=>all[id]={id,u,p,c:c.id}));
+let st={mode:'',q:{},o:{}},lg='zh';
+try{const s=JSON.parse(localStorage.getItem('xlb-order')||'null');if(s&&s.q)st=s;lg=localStorage.getItem('xlb-lang')||'zh'}catch(e){}
+if(!LANGS.some(x=>x[0]===lg))lg='zh';
+const save=()=>{try{localStorage.setItem('xlb-order',JSON.stringify(st));localStorage.setItem('xlb-lang',lg)}catch(e){}};
+const $=s=>document.querySelector(s);
+const li=()=>LANGS.findIndex(x=>x[0]===lg); // 0 = zh
+const t=k=>T[k][li()];
+const tr=(arr,withZh)=>lg==='zh'?'':arr[withZh?li():li()-1]; // N has zh at 0, others don't
+const nm=id=>N[id][0], nt=id=>lg==='zh'?'':N[id][li()];
+const ut=u=>lg==='zh'?u:U[u][li()-1];
+const ot=k=>lg==='zh'?'':O[k][li()-1];
+const ct=c=>lg==='zh'?'':CN[c][li()];
+const unit=u=>lg==='zh'?u:`${u}・${ut(u)}`;
+
+$('#lang').innerHTML=LANGS.map(([k,n])=>`<button data-lang="${k}" aria-pressed="false">${n}</button>`).join('');
+
+const optHTML=k=>{const o=OPT[k];return `<div class="opt${k==='out'?' out':''}" data-k="${k}"><span class="t">${t(o.t)}</span>${o.k.map(x=>`<label><input type="${o.one?'radio':'checkbox'}" name="o-${k}" id="o-${k}-${x}" value="${x}"><span>${x}${ot(x)?`<small>${ot(x)}</small>`:''}</span></label>`).join('')}</div>`};
+
+const render=()=>{
+ const L2=LANGS[li()];document.documentElement.lang=L2[2];
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lg));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('#sub').textContent=t('sub');
+ $('#addr-en').textContent=lg==='zh'?'':'No. 5, Shuiyuan St., Tucheng Dist., New Taipei City';
+ $('#cats').innerHTML=C.map(c=>`<a href="#${c.id}">${CN[c.id][0]}${ct(c.id)?' ・ '+ct(c.id):''}</a>`).join('');
+ $('#menu').innerHTML=C.map(c=>`<section id="${c.id}"><h2>${CN[c.id][0]}</h2>${ct(c.id)?`<span class="h2t">${ct(c.id)}</span>`:''}
+  ${c.id==='tang'?`<p class="note">${t('cutnote')}</p>`:''}
+  ${c.opt?optHTML(c.opt):''}
+  <div class="grid">${c.items.map(([id,u,p])=>`<div class="it" id="it-${id}">
+   <button class="ph" data-cut="${id}" aria-label="${nm(id)} ${nt(id)}"><img src="img/w${id}.webp" alt="" loading="lazy">${CUT.has(id)?`<i>${t('cut')}</i>`:''}</button>
+   <div><h3>${nm(id)}</h3>${nt(id)?`<span class="tr">${nt(id)}</span>`:''}<span class="u">${unit(u)}</span>
+    <div class="row"><span class="pr"><small>$</small>${p}</span>
+     <span class="q"><button data-d="-1" data-id="${id}" aria-label="−1 ${nm(id)}">−</button><output id="q-${id}">0</output><button class="p" data-d="1" data-id="${id}" aria-label="+1 ${nm(id)}">+</button></span></div></div>
+  </div>`).join('')}</div></section>`).join('');
+ draw();
+};
+const draw=()=>{
+ let n=0,tt=0;
+ for(const id in all){const q=st.q[id]||0;$('#q-'+id).textContent=q;$('#it-'+id).classList.toggle('on',q>0);n+=q;tt+=q*all[id].p}
+ $('#m-in').setAttribute('aria-pressed',st.mode==='內用');$('#m-out').setAttribute('aria-pressed',st.mode==='外帶');
+ $('.opt.out').classList.toggle('off',st.mode!=='外帶');
+ document.querySelectorAll('.opt input').forEach(i=>{const k=i.name.slice(2);i.checked=(st.o[k]||[]).includes(i.value)});
+ const md=st.mode?'・'+(st.mode==='內用'?t('in'):t('out')):'';
+ $('#b-n').textContent=n?t('cnt').replace('{n}',n)+md:t('none');
+ $('#b-t').textContent='$'+tt;$('#go').disabled=!n;save();
+};
+const bi=(zh,x)=>x?`${zh}（${x}）`:zh;
+const ticket=()=>{
+ let tt=0;const rows=Object.keys(all).filter(id=>st.q[id]>0).map(id=>{const it=all[id],q=st.q[id];tt+=q*it.p;
+  return `<tr><td><b>${nm(id)}</b>${nt(id)?`<span class="tr">${nt(id)}</span>`:''}<span class="u">${it.u} × ${q}</span></td><td>$${q*it.p}</td></tr>`}).join('');
+ const has=c=>Object.keys(all).some(id=>all[id].c===c&&st.q[id]>0);
+ const ex=[];
+ if(st.mode==='外帶'&&has('tang')&&(st.o.out||[]).length)ex.push('外帶：'+st.o.out.map(x=>bi(x,ot(x))).join('、'));
+ if(has('rice')&&(st.o.rice||[]).length)ex.push('油飯：'+bi('甜辣醬',ot('甜辣醬')));
+ if(st.q['15']>0){const s=(st.o.soy||[])[0];ex.push('豆漿：'+(s?bi(s,ot(s)):bi('未選甜度',lg==='zh'?'':t('nosoy'))))}
+ const mode=st.mode?bi(st.mode,lg==='zh'?'':(st.mode==='內用'?t('in'):t('out'))):t('pick');
+ $('#tk').innerHTML=`<span class="m">${mode}</span>
+  <table><tbody>${rows}<tr class="tot"><td>${lg==='zh'?'總計':bi('總計',t('total'))}</td><td>$${tt}</td></tr></tbody></table>
+  ${ex.map(x=>`<p class="ex">${x}</p>`).join('')}
+  <p class="pay">${t('show')}</p>
+  <button class="clr" id="clr">${t('clear')}</button>`;
+ $('#d-tk').showModal();
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){lg=b.dataset.lang;render()}
+ else if(b.dataset.d){const id=b.dataset.id;st.q[id]=Math.max(0,(st.q[id]||0)+ +b.dataset.d);draw()}
+ else if(b.dataset.cut){const id=b.dataset.cut,has=CUT.has(id);
+  $('#c-h').textContent=nt(id)?`${nm(id)}・${nt(id)}`:nm(id);
+  $('#c-w').src=`img/w${id}.webp`;$('#c-w').alt=nm(id);
+  $('#c-s').hidden=!has;if(has){$('#c-s').src=`img/s${id}.webp`;$('#c-s').alt=nm(id)}
+  $('#c-p').textContent=has?t('cutcap'):t('nocut');$('#d-cut').showModal()}
+ else if(b.hasAttribute('data-close'))b.closest('dialog').close();
+ else if(b.id==='m-in'||b.id==='m-out'){st.mode=b.id==='m-in'?'內用':'外帶';draw()}
+ else if(b.id==='go')ticket();
+ else if(b.id==='clr'){st={mode:'',q:{},o:{}};draw();$('#d-tk').close()}
+});
+document.addEventListener('change',e=>{const i=e.target;if(!i.name||!i.name.startsWith('o-'))return;const k=i.name.slice(2);
+ st.o[k]=[...document.querySelectorAll(`input[name="${i.name}"]:checked`)].map(x=>x.value);draw()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+render();
+}
+</script>
+</body>
+</html>
